@@ -79,7 +79,7 @@ jobs:
             "\`\`\`" \
             "" \
             "Failing run: $RUN_URL")
-          EXISTING=$(gh issue list --repo "$REPO" --state open --search "in:title $TITLE" --json number,updatedAt --jq '.[0] | "\(.number) \(.updatedAt)"')
+          EXISTING=$(gh issue list --repo "$REPO" --state open --search "in:title $TITLE" --json number,updatedAt --jq '.[0] // empty | "\(.number) \(.updatedAt)"')
           NUM=$(echo "$EXISTING" | awk '{print $1}')
           if [ -z "$NUM" ]; then
             # First expiry — open the issue (one email).
